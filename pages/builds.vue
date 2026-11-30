@@ -36,6 +36,16 @@ useSeoMeta({
   description: 'Your saved Orbit One speaker builds. Load one back into the 3D configurator or compare two side by side.',
   ogTitle: 'Saved builds · Orbit',
 })
+
+const siteUrl = useRuntimeConfig().public.siteUrl
+useJsonLd(() => ({
+  '@context': 'https://schema.org',
+  '@type': 'WebPage',
+  name: 'Saved builds',
+  description: 'Your saved Orbit One speaker builds.',
+  url: `${siteUrl}/builds`,
+  isPartOf: { '@type': 'WebSite', name: 'Orbit', url: siteUrl || '/' },
+}))
 </script>
 
 <template>

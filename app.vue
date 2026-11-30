@@ -1,6 +1,11 @@
 <script setup lang="ts">
 const siteUrl = useRuntimeConfig().public.siteUrl
-useHead({ titleTemplate: (t) => (t ? `${t} · Orbit` : 'Orbit — Speaker configurator') })
+const route = useRoute()
+useHead({
+  titleTemplate: (t) => (t ? `${t} · Orbit` : 'Orbit — Speaker configurator'),
+  // Path only: every ?color=… share link canonicalizes to the clean URL.
+  link: [{ key: 'canonical', rel: 'canonical', href: computed(() => `${siteUrl}${route.path}`) }],
+})
 useSeoMeta({
   ogSiteName: 'Orbit',
   ogType: 'website',

@@ -71,6 +71,16 @@ useSeoMeta({
   description: 'Compare two saved Orbit One speaker builds side by side: specs, options and the price difference.',
   ogTitle: 'Compare builds · Orbit',
 })
+
+const siteUrl = useRuntimeConfig().public.siteUrl
+useJsonLd(() => ({
+  '@context': 'https://schema.org',
+  '@type': 'WebPage',
+  name: 'Compare builds',
+  description: 'Compare two saved Orbit One speaker builds side by side.',
+  url: `${siteUrl}/compare`,
+  isPartOf: { '@type': 'WebSite', name: 'Orbit', url: siteUrl || '/' },
+}))
 </script>
 
 <template>

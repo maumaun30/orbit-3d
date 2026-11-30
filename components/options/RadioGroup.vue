@@ -55,7 +55,8 @@ const model = defineModel<T>({ required: true })
           class="radio-face flex h-11 items-center justify-center gap-1 rounded-[10px] border text-body-sm font-semibold transition-colors"
           :class="model === o.id ? 'border-line bg-surface text-ink shadow-sm' : 'border-transparent text-ink-muted hover:text-ink'"
         >
-          {{ o.name }} <span v-if="o.hint" class="font-medium opacity-70">{{ o.hint }}</span>
+          <span>{{ o.name }}</span><template v-if="o.hint"><span class="sr-only">, </span>
+          <span class="font-medium opacity-70">{{ o.hint }}</span></template>
         </span>
       </label>
     </div>
@@ -69,11 +70,12 @@ const model = defineModel<T>({ required: true })
       <label v-for="o in options" :key="o.id" class="cursor-pointer">
         <input v-model="model" class="radio-input" type="radio" :name="name" :value="o.id" />
         <span
-          class="radio-face flex min-h-14 flex-col items-center justify-center gap-0.5 rounded-chip border px-1 py-2.5 text-center text-ink transition-colors duration-150 hover:border-accent"
+          class="radio-face flex min-h-14 flex-col items-center justify-center gap-1 rounded-chip border px-1 py-2.5 text-center text-ink transition-colors duration-150 hover:border-accent"
           :class="model === o.id ? 'border-accent bg-accent-tint shadow-[inset_0_0_0_1px_#FF5A1F]' : 'border-line bg-surface'"
         >
-          <span class="text-body-sm font-semibold">{{ o.name }}</span>
-          <span v-if="o.hint" class="text-caption text-ink-muted">{{ o.hint }}</span>
+          <!-- The text separator keeps name + hint as distinct words ("None, Included") for SR / text extraction. -->
+          <span class="text-body-sm font-semibold">{{ o.name }}</span><template v-if="o.hint"><span class="sr-only">, </span>
+          <span class="text-caption font-medium text-ink-muted">{{ o.hint }}</span></template>
         </span>
       </label>
     </div>

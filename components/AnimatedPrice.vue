@@ -1,14 +1,20 @@
 <script setup lang="ts">
-/** Tweens between prices; announces only the final value to screen readers. */
+/**
+ * Tweens between prices. The visible number is what screen readers read in place;
+ * the sr-only live region stays empty until the price actually changes, so the
+ * total appears once in the DOM/SSR output and only the final value is announced.
+ */
 const props = defineProps<{ value: number }>()
 const reduced = useReducedMotion()
 const shown = ref(props.value)
+const announcement = ref('')
 let raf = 0
 
 watch(
   () => props.value,
   (to) => {
     cancelAnimationFrame(raf)
+    announcement.value = `Total ${formatPrice(to)}`
     if (reduced.value || !import.meta.client) {
       shown.value = to
       return
@@ -28,7 +34,7 @@ onBeforeUnmount(() => cancelAnimationFrame(raf))
 
 <template>
   <span>
-    <span aria-hidden="true" class="tabular-nums">{{ formatPrice(shown) }}</span>
-    <span class="sr-only" aria-live="polite">{{ formatPrice(value) }}</span>
+    <span class="tabular-nums">{{ formatPrice(shown) }}</span>
+    <span class="sr-only" aria-live="polite" aria-atomic="true">{{ announcement }}</span>
   </span>
 </template>

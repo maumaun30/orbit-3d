@@ -23,6 +23,23 @@ useSeoMeta({
   ogTitle: () => `Orbit One — ${store.title}`,
   ogDescription: () => `${store.summary} · ${formatPrice(store.price)}`,
 })
+
+const siteUrl = useRuntimeConfig().public.siteUrl
+useJsonLd(() => ({
+  '@context': 'https://schema.org',
+  '@type': 'Product',
+  name: 'Orbit One',
+  description: `Portable 360° wireless speaker, configured as: ${store.summary}.`,
+  image: `${siteUrl}/og-image.png`,
+  brand: { '@type': 'Brand', name: 'Orbit' },
+  offers: {
+    '@type': 'Offer',
+    priceCurrency: 'USD',
+    price: store.price.toFixed(2),
+    availability: 'https://schema.org/InStock',
+    url: `${siteUrl}/?${new URLSearchParams(store.query).toString()}`,
+  },
+}))
 </script>
 
 <template>
@@ -56,7 +73,7 @@ useSeoMeta({
           </div>
         </div>
         <div class="flex gap-2">
-          <button type="button" class="btn-icon h-12 w-12 lg:h-[52px] lg:w-[52px]" aria-label="Copy share link" @click="copy">
+          <button type="button" class="btn-icon h-12 w-12 lg:h-[52px] lg:w-[52px]" aria-label="Copy share link" title="Copy share link" @click="copy">
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1" /><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1" /></svg>
           </button>
           <button type="button" class="btn-primary h-12 px-6 lg:h-[52px] lg:px-7" :disabled="saving" @click="onSave">
