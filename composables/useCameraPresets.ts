@@ -8,12 +8,12 @@ export interface CameraPreset {
   position: Vector3Tuple
 }
 
-export const CAMERA_TARGET: Vector3Tuple = [0, 0.8, 0]
+export const CAMERA_TARGET: Vector3Tuple = [0, 0.95, 0]
 
 export const CAMERA_PRESETS: readonly CameraPreset[] = [
-  { id: 'front', label: 'Front', position: [0, 1.5, 6.4] },
-  { id: 'side', label: 'Side', position: [6.4, 1.5, 0] },
-  { id: 'back', label: 'Back', position: [0, 1.5, -6.4] },
+  { id: 'front', label: 'Front', position: [0, 1.7, 6.4] },
+  { id: 'side', label: 'Side', position: [6.4, 1.7, 0] },
+  { id: 'back', label: 'Back', position: [0, 1.7, -6.4] },
 ]
 
 export const easeInOutCubic = (t: number) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2)

@@ -49,6 +49,21 @@ watch(
   },
 )
 
+// Aim at the speaker as soon as camera + controls exist (OrbitControls only
+// re-targets on its first update, which never comes with auto-rotate off).
+watch(
+  [camera, controls],
+  ([cam, ctrl]) => {
+    if (!cam) return
+    cam.lookAt(target)
+    const c = ctrl as unknown as { target?: Vector3; update?: () => void } | null
+    c?.target?.copy(target)
+    c?.update?.()
+    invalidate()
+  },
+  { immediate: true },
+)
+
 const tmp = new Spherical()
 const { onBeforeRender } = useLoop()
 onBeforeRender(({ delta }) => {
