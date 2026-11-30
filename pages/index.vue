@@ -26,7 +26,7 @@ useSeoMeta({
 </script>
 
 <template>
-  <div class="flex flex-1 flex-col lg:h-[calc(100dvh-72px)] lg:flex-row lg:gap-6 lg:px-10 lg:pb-10 lg:pt-2">
+  <div class="flex flex-1 flex-col lg:h-[calc(100dvh-72px)] lg:min-h-[600px] lg:flex-none lg:flex-row lg:gap-6 lg:px-10 lg:pb-10 lg:pt-2">
     <!-- Stage: full-bleed on mobile, card on desktop -->
     <div class="-mt-14 h-[56dvh] min-h-[360px] shrink-0 sm:-mt-[72px] lg:mt-0 lg:h-auto lg:min-h-0 lg:flex-[65_1_0] lg:overflow-hidden lg:rounded-card lg:shadow-card">
       <StageShell />
