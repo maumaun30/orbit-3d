@@ -22,7 +22,7 @@ function readStorage(): SavedBuild[] {
     return parsed
       .filter((b): b is SavedBuild => !!b && typeof b === 'object' && typeof (b as SavedBuild).id === 'string')
       .map((b) => {
-        const config = configFromQuery((b.config ?? {}) as Record<string, unknown>)
+        const config = configFromQuery((b.config ?? {}) as unknown as Record<string, unknown>)
         return {
           id: b.id,
           title: buildTitle(config),
