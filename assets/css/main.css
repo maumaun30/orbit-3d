@@ -1,0 +1,65 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --canvas-from: #F5F5F3; --canvas-to: #E8E8E4;
+    --surface: #FFFFFF; --surface-2: #F2F2EF; --line: #DDDDD8;
+    --ink: #141416; --ink-muted: #5C5C64;
+    --accent-hover: #E84A12; --accent-ink: #B83A0E; --accent-tint: rgb(255 90 31 / .06);
+    --stage: radial-gradient(ellipse at 50% 42%, #FFFFFF 0%, #F1F1EE 55%, #E4E4DF 100%);
+    --glass: rgb(255 255 255 / .82);
+    --shadow-sm: 0 1px 2px rgb(20 20 22 / .08);
+    --shadow-card: 0 1px 2px rgb(20 20 22 / .04), 0 16px 40px rgb(20 20 22 / .08);
+    color-scheme: light;
+  }
+  .dark {
+    --canvas-from: #0E0E10; --canvas-to: #1A1A1E;
+    --surface: #17171B; --surface-2: #222228; --line: #2E2E35;
+    --ink: #F4F4F2; --ink-muted: #A1A1AA;
+    --accent-hover: #FF6E3A; --accent-ink: #FF7A45; --accent-tint: rgb(255 90 31 / .12);
+    --stage: radial-gradient(ellipse at 50% 42%, #2A2A31 0%, #1B1B20 55%, #131316 100%);
+    --glass: rgb(34 34 40 / .82);
+    --shadow-sm: 0 1px 2px rgb(0 0 0 / .4);
+    --shadow-card: 0 1px 2px rgb(0 0 0 / .3), 0 16px 40px rgb(0 0 0 / .45);
+    color-scheme: dark;
+  }
+  html { -webkit-tap-highlight-color: transparent; }
+  body {
+    @apply font-sans text-ink antialiased min-h-screen;
+    background: linear-gradient(180deg, var(--canvas-from) 0%, var(--canvas-to) 100%);
+    background-color: var(--canvas-from);
+  }
+  :focus-visible { outline: 3px solid #FF5A1F; outline-offset: 3px; }
+}
+
+@layer components {
+  .label-caps { @apply text-label uppercase text-ink-muted; }
+  .btn-primary {
+    @apply inline-flex h-[52px] items-center justify-center gap-2 rounded-btn bg-accent px-7 text-body font-bold text-accent-on
+      transition-[background-color,transform] duration-150 hover:bg-accent-hover active:scale-[.98]
+      disabled:cursor-not-allowed disabled:bg-[#E6E6E1] disabled:text-[#8A8A90];
+  }
+  .btn-secondary {
+    @apply inline-flex h-11 items-center justify-center gap-2 rounded-chip border border-line bg-surface px-4 text-body-sm font-semibold text-ink
+      transition-colors duration-150 hover:border-accent active:scale-[.98] disabled:cursor-not-allowed disabled:opacity-50;
+  }
+  .btn-icon {
+    @apply inline-flex h-[52px] w-[52px] shrink-0 items-center justify-center rounded-btn border border-line bg-surface text-ink
+      transition-colors duration-150 hover:border-accent active:scale-[.96];
+  }
+  .card { @apply rounded-card bg-surface shadow-card; }
+  .stage-bg { background: var(--stage); }
+  .glass { background: var(--glass); backdrop-filter: blur(12px); }
+  /* Real radio inputs, visually hidden; the styled label is the hit target. */
+  .radio-input { @apply sr-only; }
+  .radio-input:focus-visible + .radio-face { outline: 3px solid #FF5A1F; outline-offset: 3px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: .01ms !important; animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important; scroll-behavior: auto !important;
+  }
+}
